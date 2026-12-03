@@ -218,6 +218,7 @@ Rules:
 - offer copy-ready blocks for routine, low-risk commands when direct use saves a turn or credits. Include where to run the command and what to expect. Execute it when asked
 - overlays should be additive, not replacements for the shared baseline without reason
 - never commit secrets or machine-specific filled env files
+- keep personal information, private experiment records, and raw experiment artifacts out of project repos. Include developer-relevant experiment materials only when the inclusion is intentional and the materials contain no personal or confidential information. Prefer synthetic or sanitized examples
 - prefer secure credential handling that avoids unnecessary repeated password entry when approved tools like keychains, credential managers, passkeys, or short-lived sessions are available
 
 Cross-app boundary defaults:

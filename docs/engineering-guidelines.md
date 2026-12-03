@@ -95,6 +95,7 @@ Security should be built into normal engineering decisions from the start, inclu
 - Apps with logins should generally provide a `robots.txt` unless there is a clear reason not to.
 - Never commit secrets.
 - Never commit machine-specific filled environment files.
+- Do not commit personal information, private experiment records, or raw experiment artifacts to project repositories. Exceptions may be made for developer-relevant experiments whose inclusion is intentional and whose materials contain no personal or confidential information. Prefer synthetic or sanitized examples.
 - Commit only safe templates such as `.env.example` when needed.
 - Keep dependency and access decisions conservative by default.
 - Prefer the least privilege and least exposure that still supports the product.

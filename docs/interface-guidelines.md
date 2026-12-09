@@ -310,6 +310,8 @@ Review related apps against a small shared screenshot set instead of requiring i
 
 Compare hierarchy, spacing, typography roles, control treatment, accent restraint, state behavior, and visual clutter. Use the review to find drift and weak patterns, not to erase product-specific layout decisions.
 
+Treat usability review as a distinct acceptance criterion, even when automated functional checks pass. Use the [assisted acceptance testing guidelines](acceptance-testing-guidelines.md#visual-and-usability-acceptance) to prepare representative states and capture findings against each interface or workflow.
+
 ## Accessibility Expectations
 
 - Meet accessibility requirements by default, not as cleanup.

@@ -85,6 +85,16 @@ Every release cycle should include:
 
 Proportional release work changes the breadth of review and testing. It does not remove basic release safety.
 
+## Acceptance And Release Readiness
+
+Follow the [automated and assisted acceptance testing guidelines](acceptance-testing-guidelines.md) for acceptance work appropriate to the release scope and risk.
+
+- Run relevant automated acceptance checks against the intended version in a safe test environment. Verify actual saved data and generated outputs where applicable.
+- Use guided human review for usability and other judgments that cannot be automated reliably.
+- Record functional, usability, and compatibility acceptance separately, including tested configurations, failures, skipped or unverified cases, and outstanding issues.
+- Consolidate findings, feedback, and supporting evidence in a portable report when acceptance testing is required.
+- Make final release approval an explicit decision. Passing automated tests alone is not approval; resolve and verify release-blocking findings before approving a release.
+
 ## Versioning Guidance
 
 Classify changes using standard release concepts:

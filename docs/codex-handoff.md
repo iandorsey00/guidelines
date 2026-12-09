@@ -228,6 +228,20 @@ Cross-app boundary defaults:
 - if shared login is enabled, move shared preference controls such as locale, theme, and accent into the shared account surface rather than duplicating them in each app
 - keep auth mail in the shared auth layer and product mail in each product, even when both use the same verified sending domain
 
+## Acceptance Testing Summary
+
+Follow the [automated and assisted acceptance testing guidelines](acceptance-testing-guidelines.md). Minimize repetitive manual testing while preserving human judgment and reproducible results.
+
+- for projects needing human acceptance, provide a reproducible workflow, preferably a built-in runner; scale it to scope and risk, using existing scripts when sufficient
+- automate objective workflows, data integrity, input and output validation, state changes, errors, recovery, rollback, compatibility, and regressions wherever practical; verify actual saved data and generated outputs, not just confirmation messages
+- prepare representative application states automatically before guided human review; give each test a purpose, concise instructions, expected results, `Pass`, `Fail`, `Skip`, and `Needs improvement` options, optional feedback, and screenshot capture or attachment
+- preserve testing progress automatically and allow pause, resume, and revisiting previous findings
+- review usability separately from functional correctness, including hierarchy, density, navigation, controls, accessibility, errors, efficiency, and responsive layouts; capture screenshots at meaningful checkpoints and failures where appropriate
+- use disposable or designated test environments, synthetic fixtures, deterministic setup and cleanup, and no production data, credentials, or publication side effects; protect private information in evidence and reports
+- consolidate project/version, environment/platform/configuration, expected and actual outcomes, results, feedback, screenshots, logs, outstanding issues, release blockers, and skipped or unverified tests into a human-readable report and machine-readable results where appropriate; support a single portable export package
+- distinguish functional, usability, and compatibility acceptance from explicit final release approval; passing automated tests alone is not proof of usability or release readiness
+- keep runners, fixtures, and documentation in app repos; reuse existing frameworks and automate repeated acceptance scenarios before introducing shared infrastructure, which requires demonstrated need across projects
+
 ## Small-App Infra Summary
 
 For small self-hosted apps, use a lightweight minimum viable ops baseline:
@@ -288,6 +302,7 @@ For fuller detail, use:
 - `docs/content-style-guide.md`
 - `docs/accessibility-checklist.md`
 - `docs/engineering-guidelines.md`
+- `docs/acceptance-testing-guidelines.md`
 - `docs/release-checklist.md`
 - `docs/cli-guidelines.md`
 - `docs/portfolio-screenshot-guidelines.md`

@@ -87,6 +87,12 @@ For durable file formats and cross-tool workflows, use the [standards-first guid
 - Record app-specific release mechanics in the app repo, not here.
 - Prefer predictable versioning and repeatable release steps.
 
+## Acceptance Testing
+
+Use the [automated and assisted acceptance testing guidelines](acceptance-testing-guidelines.md) for reproducible acceptance workflows. Make objective verification automated wherever practical, including checks of actual persisted data and generated outputs. Reserve guided human review for judgment, particularly usability, and keep it separate from final release approval.
+
+Keep the acceptance workflow proportional to project scope and risk. Reuse existing testing infrastructure, keep project-specific runners and synthetic fixtures in app repos, and provide a consolidated, privacy-safe report that can travel with the findings.
+
 ## Security Hygiene
 
 Security should be built into normal engineering decisions from the start, including architecture, defaults, credential handling, deployment, and maintenance.

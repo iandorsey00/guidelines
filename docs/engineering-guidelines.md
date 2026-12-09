@@ -87,6 +87,12 @@ For durable file formats and cross-tool workflows, use the [standards-first guid
 - Record app-specific release mechanics in the app repo, not here.
 - Prefer predictable versioning and repeatable release steps.
 
+## Automation
+
+Follow the [automation guidelines](automation-guidelines.md). Prefer supported code-driven methods, including APIs, CLI tools, and scripts, over repetitive interface interaction when they can achieve the same verified result. Use interface automation or human judgment when it is the appropriate way to complete or verify the task.
+
+Make repeated operations reproducible, safe to retry or resume, and verifiable against actual outcomes. Keep the scope proportional, preserve meaningful approval boundaries, and separate project-specific implementation and private runtime configuration from reusable shared guidance.
+
 ## Acceptance Testing
 
 Use the [automated and assisted acceptance testing guidelines](acceptance-testing-guidelines.md) for reproducible acceptance workflows. Make objective verification automated wherever practical, including checks of actual persisted data and generated outputs. Reserve guided human review for judgment, particularly usability, and keep it separate from final release approval.

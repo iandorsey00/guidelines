@@ -195,6 +195,8 @@ Rules:
 
 For files or workflows that need to travel across tools, start with [standards-first development](standards-first.md). Prefer an established format, publish a worked example, and test the promised behavior. Use shared fixtures and an independent implementation when promising equivalent results across implementations.
 
+For repeatable work, follow the [automation guidelines](automation-guidelines.md): prefer supported APIs, CLIs, and scripts over repetitive interface actions; use the interface when needed, verify actual outcomes, make retries and recovery safe, and preserve human approval and privacy boundaries.
+
 Shared standards:
 - implementation-neutral by default
 - AI-implementation-neutral by default
@@ -302,6 +304,7 @@ For fuller detail, use:
 - `docs/content-style-guide.md`
 - `docs/accessibility-checklist.md`
 - `docs/engineering-guidelines.md`
+- `docs/automation-guidelines.md`
 - `docs/acceptance-testing-guidelines.md`
 - `docs/release-checklist.md`
 - `docs/cli-guidelines.md`

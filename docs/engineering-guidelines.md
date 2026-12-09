@@ -35,8 +35,19 @@ Before starting a new project, take a short discovery pass. Scale the effort to 
 - `CP` = review, commit, and push without an implied release
 - `RRC` = assess the changes, choose `RC` or `FRC`, briefly explain the choice, and perform it
 - `DSR` = legacy alias for `RRC`
+- `PIH` = please implement handoff: use the supplied handoff to carry out the requested work, verify the result, and report any unresolved items
+- `ELG` = everything looks good: a positive assessment or acknowledgment of the work or proposal under review
+- `DELG?` = does everything look good?: request a proportionate, evidence-based review of the work or proposal under discussion
 
 Use shorthand only when the meaning is already clear to the team or documented in the relevant repo. Prefer `RRC` when the appropriate release depth is not obvious.
+
+`PIH` is an implementation request, not just a request to summarize or plan. Follow the handoff's scope and applicable project guidelines. It does not imply a commit, push, or release unless those actions are requested or included in the handoff.
+
+`DELG?` calls for a candid assessment rather than reassurance. Check relevant requirements, changes, risks, and test results; perform additional practical checks when needed. Report findings in priority order, distinguish verified results from assumptions, and identify anything not checked. If no issues are found, say so without implying that unverified areas passed.
+
+`ELG` applies only to the scope actually reviewed. An assistant should support a positive assessment with concise evidence and disclose material limitations. Neither `ELG` nor `DELG?` alone authorizes a commit, push, deployment, release, or other consequential action; use the appropriate explicit instruction.
+
+For routine work, verify the result before reporting completion and briefly state what passed, what remains, and any decision needed. This reduces the need to ask `DELG?` after every change. Use shorthand and plain-language equivalents interchangeably; add new shorthand only when repeated use justifies it.
 
 ## What Belongs Here
 

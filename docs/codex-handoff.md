@@ -210,6 +210,11 @@ Shorthand:
 - `CP` = review, commit, and push without an implied release
 - `RRC` = assess the changes, choose `RC` or `FRC`, briefly explain the choice, and perform it
 - `DSR` = legacy alias for `RRC`
+- `PIH` = please implement handoff: carry out the supplied handoff, verify the result, and report unresolved items; no implied commit, push, or release
+- `ELG` = everything looks good: positive assessment limited to the reviewed scope; no implied release or authorization
+- `DELG?` = does everything look good?: perform a proportionate, evidence-based review and report findings, limitations, and unverified areas
+
+Verify routine work before reporting completion rather than waiting to be asked `DELG?`. See [shared shorthand](engineering-guidelines.md#shared-shorthand) for the full definitions and approval boundaries.
 
 Rules:
 - shared guidance belongs here

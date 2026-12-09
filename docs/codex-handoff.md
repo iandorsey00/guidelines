@@ -195,7 +195,7 @@ Rules:
 
 For files or workflows that need to travel across tools, start with [standards-first development](standards-first.md). Prefer an established format, publish a worked example, and test the promised behavior. Use shared fixtures and an independent implementation when promising equivalent results across implementations.
 
-For repeatable work, follow the [automation guidelines](automation-guidelines.md): prefer supported APIs, CLIs, and scripts over repetitive interface actions; use the interface when needed, verify actual outcomes, make retries and recovery safe, and preserve human approval and privacy boundaries.
+For repeatable work, follow the [automation guidelines](automation-guidelines.md): prefer supported APIs, CLIs, and scripts over repetitive interface actions; use the interface when needed, verify actual outcomes, design for idempotency and safe retries, record useful logs and run status, monitor unattended work, and preserve human approval and privacy boundaries.
 
 Shared standards:
 - implementation-neutral by default
@@ -239,15 +239,15 @@ Cross-app boundary defaults:
 
 Follow the [automated and assisted acceptance testing guidelines](acceptance-testing-guidelines.md). Minimize repetitive manual testing while preserving human judgment and reproducible results.
 
-- for projects needing human acceptance, provide a reproducible workflow, preferably a built-in runner; scale it to scope and risk, using existing scripts when sufficient
-- automate objective workflows, data integrity, input and output validation, state changes, errors, recovery, rollback, compatibility, and regressions wherever practical; verify actual saved data and generated outputs, not just confirmation messages
-- prepare representative application states automatically before guided human review; give each test a purpose, concise instructions, expected results, `Pass`, `Fail`, `Skip`, and `Needs improvement` options, optional feedback, and screenshot capture or attachment
-- preserve testing progress automatically and allow pause, resume, and revisiting previous findings
-- review usability separately from functional correctness, including hierarchy, density, navigation, controls, accessibility, errors, efficiency, and responsive layouts; capture screenshots at meaningful checkpoints and failures where appropriate
-- use disposable or designated test environments, synthetic fixtures, deterministic setup and cleanup, and no production data, credentials, or publication side effects; protect private information in evidence and reports
-- consolidate project/version, environment/platform/configuration, expected and actual outcomes, results, feedback, screenshots, logs, outstanding issues, release blockers, and skipped or unverified tests into a human-readable report and machine-readable results where appropriate; support a single portable export package
-- distinguish functional, usability, and compatibility acceptance from explicit final release approval; passing automated tests alone is not proof of usability or release readiness
-- keep runners, fixtures, and documentation in app repos; reuse existing frameworks and automate repeated acceptance scenarios before introducing shared infrastructure, which requires demonstrated need across projects
+- plan acceptance during development; separate automated regression, automated acceptance, assisted usability, and explicit release acceptance
+- automate objective checks of actual outputs, persistent state, errors, recovery, permissions, duplicates, concurrency, and compatibility; test claimed platforms and disclose coverage gaps
+- scale runners to scope and risk; substantial recurring UI acceptance calls for a graphical runner unless a simpler approach offers equivalent usability; share definitions and reporting across modes
+- prepare realistic synthetic fixtures and accessible generated files automatically without bypassing the interaction being evaluated; present objectives rather than prescribing every click for discoverability reviews
+- present one concise task at a time, with predictable keyboard navigation, assessment choices, feedback, and convenient screenshot attachments; autosave progress, allow pause, resume, and revisiting findings
+- use isolated test environments and deterministic setup and cleanup; avoid unapproved production changes or external side effects, preserve authorization controls, and protect private evidence
+- use a structured acceptance record as the source of truth and generate a readable report and single portable evidence package; distinguish skipped, blocked, incomplete, and unverified checks from passes
+- target retesting to changes and preserve version-specific evidence; assess functional, usability, and compatibility findings separately from release approval, and resolve required checks and release blockers
+- reuse project-local runners, fixtures, and documentation before introducing common infrastructure; keep acceptance tooling optional for production runtime unless the product requires it
 
 ## Small-App Infra Summary
 

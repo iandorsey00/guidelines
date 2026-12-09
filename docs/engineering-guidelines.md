@@ -108,7 +108,9 @@ Make repeated operations reproducible, safe to retry or resume, and verifiable a
 
 Use the [automated and assisted acceptance testing guidelines](acceptance-testing-guidelines.md) for reproducible acceptance workflows. Make objective verification automated wherever practical, including checks of actual persisted data and generated outputs. Reserve guided human review for judgment, particularly usability, and keep it separate from final release approval.
 
-Keep the acceptance workflow proportional to project scope and risk. Reuse existing testing infrastructure, keep project-specific runners and synthetic fixtures in app repos, and provide a consolidated, privacy-safe report that can travel with the findings.
+Plan acceptance during development of new features and substantial changes: identify automated checks, human judgments, fixture preparation, evidence, success criteria, and efficient retesting. Adopt these practices incrementally in existing projects.
+
+Keep the acceptance workflow proportional to project scope and risk. Reuse existing testing infrastructure, keep project-specific runners or integrations and synthetic fixtures in app repos, and favor a graphical runner when recurring human acceptance is substantial. Use one canonical structured acceptance record to generate readable, privacy-safe reports and portable evidence.
 
 ## Security Hygiene
 

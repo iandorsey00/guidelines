@@ -20,13 +20,26 @@ Reduce repetitive manual work through reliable, maintainable, and verifiable aut
 - Prioritize frequently repeated, time-consuming, or error-prone tasks. Do not add infrastructure whose ongoing maintenance costs more than the work it replaces.
 - Turn a proven repeated workflow into a reusable script or documented entry point. Keep project-specific implementation in its project repository; extract shared infrastructure only when there is demonstrated cross-project need.
 - Leave uncertain or judgment-dependent decisions to the appropriate human. Automatically prepare the context and evidence needed for that decision instead of transferring routine setup work to the reviewer.
+- Increase the degree of automation only when the preceding workflow is reliable and the additional maintenance, risk, and oversight requirements are justified. The highest degree of automation is not necessarily the right target.
 
-## Repeatability And Recovery
+## Reproducible Implementation
+
+- Keep reusable automation in version control and review changes as code. Separate workflow logic from environment-specific configuration, credentials, and runtime state.
+- Use deterministic, testable steps with explicit inputs, outputs, and dependencies. Pin dependency versions where practical and document any external service or platform requirements.
+- Validate configuration and inputs before side effects occur. Check required access, capacity, and other relevant preconditions without exposing sensitive values.
+- Prefer small composable steps and stable interfaces over one large opaque script. Make one step runnable and testable independently when that helps maintenance or recovery.
+- Use established formats and the application's supported interfaces. Keep human-readable instructions and machine-readable results; avoid requiring an AI assistant or a particular graphical session to reproduce a deterministic operation when ordinary code can do it.
+
+## Idempotency, Retries, And Recovery
 
 - Document prerequisites, supported environments, inputs, outputs, configuration, and one repeatable execution command where practical. Use explicit targets and predictable defaults; fail clearly if prerequisites or configuration are missing.
 - Separate planning and validation from state-changing execution where appropriate. Offer a preview or dry-run mode for bulk or consequential changes, and ensure it does not cause external side effects.
-- Prefer idempotent operations: rerunning completed work should not duplicate records, messages, files, or other side effects. Where an operation cannot be idempotent, record durable completion state and reconcile ambiguous outcomes before retrying.
-- Use bounded retries for transient failures only when retrying is safe. Detect timeouts, partial failures, and conflicting changes explicitly. Do not mistake an unknown outcome for a failed action that can safely be repeated.
+- Prefer idempotent operations: applying the same logical operation again should leave the intended state unchanged rather than duplicate records, messages, files, or other side effects. Idempotency does not mean suppressing errors or skipping verification.
+- For example, setting a record to a specified value can be safely repeatable, whereas incrementing a value or sending a new message on every run requires explicit duplicate prevention.
+- Use stable operation or record identifiers, supported idempotency keys, existing-state checks, and appropriate atomic updates or uniqueness constraints where available. Distinguish a retried operation from a genuinely new one. Protect against concurrent attempts rather than relying only on a separate read-before-write check.
+- Where an operation cannot be idempotent, record durable completion state and reconcile ambiguous outcomes before retrying. A timeout after submitting an operation does not establish whether the operation took effect.
+- Use bounded retries for transient failures only when retrying is safe. Set timeouts, use backoff and jitter when appropriate, respect service-provided retry intervals, and stop retrying permanent errors or unsafe operations.
+- Detect partial failures and conflicting changes explicitly. Retain failed items for investigation or selective replay without repeating successful work. Never silently drop failed items or mark an unknown outcome as successful.
 - For longer workflows, save progress at meaningful checkpoints and allow safe resume. Verify the resumed context and avoid redoing completed work unnecessarily.
 - Provide a recovery or rollback path proportional to the risk. Preserve original data where practical and verify recovery behavior before relying on it.
 
@@ -36,14 +49,27 @@ Reduce repetitive manual work through reliable, maintainable, and verifiable aut
 - Define what happens after a missed run. Use a catch-up mechanism when it makes sense; avoid blindly replaying stale operations.
 - Prevent overlapping or duplicate runs when they could conflict. Define execution limits and a way to pause or disable the automation.
 - Use explicit non-interactive inputs and approved, securely managed credentials when unattended execution is required. Do not remove necessary safeguards just to avoid prompts.
-- Record the last attempted and last successful run, the outcome, and actionable failures. Surface important failures or prolonged gaps in expected runs through appropriate notifications without exposing sensitive information.
+- Make dependencies, expected run frequency, and escalation ownership clear. Provide a documented way to inspect status, replay safe work, or intervene manually.
+
+## Logging, Monitoring, And Observability
+
+An automation should be able to explain what happened, what the outcome was, and what needs attention without relying on a live conversation or watching the run.
+
+- Use structured logs where practical, with timestamps, severity, a run or correlation identifier, step or operation, outcome, and actionable error context. Identify the automation version and relevant non-sensitive configuration. Use a consistent timestamp convention.
+- Record start, completion, duration, and significant state changes. Summarize attempted, succeeded, failed, skipped, and unverified items where applicable. Retain the last attempted and last successful run separately.
+- For unattended or important workflows, monitor failure rates, execution duration, stale or missed runs, and relevant backlog or data freshness. A scheduler reporting success is not proof that the intended results were produced.
+- Provide actionable alerts for significant failures, repeated failures, prolonged gaps, and human intervention needs. Avoid redundant notifications and alert fatigue; distinguish expected skips from failures.
+- Use logs for diagnosis, not as the sole source of truth for completion or deduplication. Keep durable workflow state separate and add metrics or tracing when complexity and risk warrant them.
+- Set reasonable log retention, rotation, access controls, and storage limits. Never log credentials or tokens. Minimize sensitive input payloads and private records, redact at the source, and review diagnostic exports before sharing.
+- Keep operational evidence accessible to authorized reviewers and useful for reproducing failures. For a simple script, a concise run summary and useful exit code may suffice; do not require a monitoring platform for every automation.
 
 ## Verify Actual Outcomes
 
 - Define success in terms of the result, not the number of actions performed, a success notification, or the absence of an exception.
 - Validate inputs before acting and verify actual saved state, generated files, or other outputs after acting. Check completeness and integrity, especially for bulk operations.
 - Distinguish success, failure, partial completion, skipped work, and unverified outcomes. Provide meaningful exit codes and structured results where practical; retain concise human-readable summaries.
-- Test representative inputs, edge cases, interrupted runs, and safe retries. Use synthetic fixtures and designated test destinations. For workflows requiring human acceptance, follow the [acceptance testing guidelines](acceptance-testing-guidelines.md).
+- Test representative inputs, edge cases, interrupted runs, safe retries, and repeat execution without duplicate effects. Where relevant, simulate overlapping runs, ambiguous outcomes, missed schedules, and unavailable dependencies. Verify recovery and alert behavior as well as the normal path.
+- Use synthetic fixtures and designated test destinations. For workflows requiring human acceptance, follow the [acceptance testing guidelines](acceptance-testing-guidelines.md).
 - Review logs and evidence when automation reports a failure or unexpected result. Fix the cause rather than suppressing the symptom or repeatedly rerunning the same operation.
 
 ## Safety, Authorization, And Privacy
@@ -54,6 +80,19 @@ Reduce repetitive manual work through reliable, maintainable, and verifiable aut
 - Store credentials in approved credential managers or secure runtime configuration. Do not embed them in scripts, expose them in command output, or commit filled configuration files.
 - Minimize sensitive data in logs, screenshots, generated reports, and debugging artifacts. Prefer metadata-only environment checks when sufficient, synthetic examples, and redacted evidence when sharing is necessary.
 - Keep exact personal paths, hostnames, account details, secret locations, private workflow records, and raw operational artifacts out of shared documentation and repositories. Publish reusable, sanitized guidance and safe templates instead.
+
+## Operational Readiness Checklist
+
+Before relying on an automation, check the applicable items in proportion to its scope and risk:
+
+- [ ] A clear purpose, supported execution path, documented inputs, outputs, and configuration.
+- [ ] Safe targets, appropriate authorization, protected credentials, and human approval boundaries.
+- [ ] Verified results and tested normal, failure, retry, and recovery paths.
+- [ ] Idempotency or explicit duplicate prevention and reconciliation for non-idempotent operations.
+- [ ] Bounded retries, timeouts, and safe interruption or resumption where relevant.
+- [ ] Useful logs, run summaries, and monitoring or alerts appropriate to unattended execution.
+- [ ] A documented owner, maintenance path, and way to pause, disable, or roll back when needed.
+- [ ] Private data excluded from committed code, shared examples, and diagnostic artifacts.
 
 ## Related Standards
 

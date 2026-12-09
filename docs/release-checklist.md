@@ -89,11 +89,12 @@ Proportional release work changes the breadth of review and testing. It does not
 
 Follow the [automated and assisted acceptance testing guidelines](acceptance-testing-guidelines.md) for acceptance work appropriate to the release scope and risk.
 
-- Run relevant automated acceptance checks against the intended version in a safe test environment. Verify actual saved data and generated outputs where applicable.
-- Use guided human review for usability and other judgments that cannot be automated reliably.
+- Run required automated regression and acceptance checks against the intended version in a safe test environment. Verify actual saved data and generated outputs where applicable.
+- Use guided human review for usability and other judgments that cannot be automated reliably. Retest affected workflows; expand review for substantial experience changes.
 - Record functional, usability, and compatibility acceptance separately, including tested configurations, failures, skipped or unverified cases, and outstanding issues.
-- Consolidate findings, feedback, and supporting evidence in a portable report when acceptance testing is required.
-- Make final release approval an explicit decision. Passing automated tests alone is not approval; resolve and verify release-blocking findings before approving a release.
+- Consolidate findings, feedback, and supporting evidence in a portable report generated from a structured acceptance record when acceptance testing is required. Keep findings tied to the actual tested candidate and environment.
+- Require passing mandatory checks, documented and classified unresolved findings, supported platform evidence, and relevant security and privacy review. Do not count blocked, skipped, or incomplete required checks as passes.
+- Make final release approval an explicit decision under the project's authorization rules. Passing automated tests alone is not approval; resolve and verify release-blocking findings, including critical usability issues. Document non-blocking improvements deferred with the project owner's acceptance.
 
 ## Versioning Guidance
 

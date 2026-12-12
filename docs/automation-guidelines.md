@@ -29,7 +29,7 @@ Use these levels to describe how a workflow currently runs and to choose a targe
 | Level | How the workflow runs | Example |
 | --- | --- | --- |
 | 1. Manual | A person initiates, performs, and verifies the work. | An operator inspects, imports, and checks each file by hand. |
-| 2. Assisted | A tool prepares information or validates inputs. A person performs the main operation and verifies the outcome. | A tool flags invalid files, and the operator imports and checks the rest. |
+| 2. Assisted | A tool prepares information or validates inputs. A person performs the main operation and verifies the outcome. | A tool flags invalid files, and the operator imports and checks the rest. See [Multilingual Form Discovery And Guided Entry](multilingual-form-guided-entry.md) for a form workflow. |
 | 3. Supervised | A tool performs the main operation with a planned human review or approval during each run. | A tool stages and previews the batch, then imports it after the operator approves. |
 | 4. On demand | A person starts a run within an authorized scope. The tool completes and verifies routine work, surfacing exceptions for review. | An operator starts the import. The tool validates files, imports eligible records, and reports the results. |
 | 5. Unattended | A schedule or event starts the run within an authorized scope. The tool verifies outcomes, handles recoverable failures safely, and alerts a person when intervention is needed. | New files trigger the import. The tool verifies saved records, prevents duplicates, and alerts the operator about unresolved failures. |

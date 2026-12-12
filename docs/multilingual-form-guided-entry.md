@@ -10,6 +10,20 @@ Use this procedure to prepare a translated working form and transfer reviewed an
 
 Use this procedure when Level 2 is the highest permitted level or you choose it as a simpler permitted option. For manual-only stages, use direct entry. If the ceiling is unknown, continue only with actions whose permission you can establish, including a separate check before sharing any content with a translation service.
 
+## Workflow Overview
+
+![Multilingual form workflow from permissions through respondent verification and submission confirmation. New fields return the workflow to discovery.](images/multilingual-form-workflow.svg)
+
+[简体中文流程图](images/multilingual-form-workflow.zh-CN.svg)
+
+1. **Check permissions and roles.** Identify who can verify the answers and who can submit the form.
+2. **Discover and translate.** Preserve the exact destination wording and assign stable field and choice IDs. Return to discovery when the destination reveals new fields.
+3. **Prefill and share.** Add known answers, flag anything that needs confirmation, and send the working form privately to the respondent.
+4. **Verify and complete.** The respondent confirms or corrects prefilled facts and supplies missing answers. Carry verified answers forward if a new stage requires a follow-up.
+5. **Prepare destination answers.** Retain the original answers. Review needed translations and format each answer for the destination's language and controls.
+6. **Transfer and review.** Choose the simplest permitted method that meets the need. Use Guided Entry for manual transfer, or an authorized import or integration when appropriate. The operator checks what the destination received.
+7. **Confirm submission.** The authorized person completes any required certification and checks the receipt or status.
+
 ## 2. Discover The Official Form
 
 1. Record the source language, the respondent's preferred language, and the immediate goal. Use an authorized blank form or official field list when available.

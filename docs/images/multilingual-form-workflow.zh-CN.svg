@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 768" xml:lang="zh-Hans" role="img" aria-labelledby="title description">
+  <title id="title">多语言表单流程</title>
+  <desc id="description">先确认权限与分工，再查看并翻译表单、预填并发送。填写人核实信息并补全答案后，按目标表单的要求整理答案、录入并核对，最后确认提交结果。录入时若出现新字段，返回查看并翻译表单的步骤。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .heading { fill: #0f172a; font: 600 24px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .detail { fill: #334155; font: 18px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+      .loop { stroke-dasharray: 5 5; }
+      .label { fill: #334155; font: 600 16px "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    </style>
+  </defs>
+  <rect width="608" height="768" rx="14" fill="#f8fafc"/>
+
+  <g aria-hidden="true">
+    <path class="edge" d="M244 98 V125"/>
+    <path class="edge" d="M244 207 V234"/>
+    <path class="edge" d="M244 316 V343"/>
+    <path class="edge" d="M244 425 V452"/>
+    <path class="edge" d="M244 534 V561"/>
+    <path class="edge" d="M244 643 V670"/>
+    <path class="edge loop" d="M471 602 H583 V166 H472"/>
+    <text class="label" x="525" y="359" text-anchor="middle">出现</text>
+    <text class="label" x="525" y="380" text-anchor="middle">新字段</text>
+  </g>
+
+  <g transform="translate(18 16)">
+    <rect class="card" width="453" height="82" rx="10"/>
+    <text class="heading" x="18" y="34">确认权限与分工</text>
+    <text class="detail" x="18" y="61">确认允许的操作及有权提交的人。</text>
+  </g>
+  <g transform="translate(18 125)">
+    <rect class="card" width="453" height="82" rx="10"/>
+    <text class="heading" x="18" y="34">查看并翻译表单</text>
+    <text class="detail" x="18" y="61">保留原文和固定的字段标识。</text>
+  </g>
+  <g transform="translate(18 234)">
+    <rect class="card" width="453" height="82" rx="10"/>
+    <text class="heading" x="18" y="34">预填并发送</text>
+    <text class="detail" x="18" y="61">标记待确认的答案，通过私密渠道发送。</text>
+  </g>
+  <g transform="translate(18 343)">
+    <rect class="card" width="453" height="82" rx="10"/>
+    <text class="heading" x="18" y="34">核实并补全</text>
+    <text class="detail" x="18" y="61">填写人核实已有信息并补齐缺项。</text>
+  </g>
+  <g transform="translate(18 452)">
+    <rect class="card" width="453" height="82" rx="10"/>
+    <text class="heading" x="18" y="34">准备待提交的答案</text>
+    <text class="detail" x="18" y="61">核对译文，按目标表单要求整理格式。</text>
+  </g>
+  <g transform="translate(18 561)">
+    <rect class="card" width="453" height="82" rx="10"/>
+    <text class="heading" x="18" y="34">录入并核对</text>
+    <text class="detail" x="18" y="61">采用获准的方式录入，核对已保存的内容。</text>
+  </g>
+  <g transform="translate(18 670)">
+    <rect class="card" width="453" height="82" rx="10"/>
+    <text class="heading" x="18" y="34">确认提交结果</text>
+    <text class="detail" x="18" y="61">由获授权的人员查看提交回执。</text>
+  </g>
+</svg>

@@ -22,6 +22,20 @@ Reduce repetitive manual work through reliable, maintainable, and verifiable aut
 - Leave uncertain or judgment-dependent decisions to the appropriate human. Automatically prepare the context and evidence needed for that decision instead of transferring routine setup work to the reviewer.
 - Increase the degree of automation only when the preceding workflow is reliable and the additional maintenance, risk, and oversight requirements are justified. The highest degree of automation is not necessarily the right target.
 
+## Five Levels Of Automation
+
+Use these levels to describe how a workflow currently runs and to choose a target. Scope the assessment to a defined workflow, such as importing a batch of files. Different stages in a broader process can operate at different levels.
+
+| Level | How the workflow runs | Example |
+| --- | --- | --- |
+| 1. Manual | A person initiates, performs, and verifies the work. | An operator inspects, imports, and checks each file by hand. |
+| 2. Assisted | A tool prepares information or validates inputs. A person performs the main operation and verifies the outcome. | A tool flags invalid files, and the operator imports and checks the rest. |
+| 3. Supervised | A tool performs the main operation with a planned human review or approval during each run. | A tool stages and previews the batch, then imports it after the operator approves. |
+| 4. On demand | A person starts a run within an authorized scope. The tool completes and verifies routine work, surfacing exceptions for review. | An operator starts the import. The tool validates files, imports eligible records, and reports the results. |
+| 5. Unattended | A schedule or event starts the run within an authorized scope. The tool verifies outcomes, handles recoverable failures safely, and alerts a person when intervention is needed. | New files trigger the import. The tool verifies saved records, prevents duplicates, and alerts the operator about unresolved failures. |
+
+Choose the lowest level that meets the need. Advance when repeated work justifies the change and the next level has adequate verification, recovery, and oversight. Apply the project's approval rules at every level. Before relying on unattended execution, verify the automation can detect missed or failed runs and has a clear path for pausing and recovery.
+
 ## Reproducible Implementation
 
 - Keep reusable automation in version control and review changes as code. Separate workflow logic from environment-specific configuration, credentials, and runtime state.

@@ -197,6 +197,8 @@ For files or workflows that need to travel across tools, start with [standards-f
 
 For repeatable work, follow the [automation guidelines](automation-guidelines.md): prefer supported APIs, CLIs, and scripts over repetitive interface actions; use the interface when needed, verify actual outcomes, design for idempotency and safe retries, record useful logs and run status, monitor unattended work, and preserve human approval and privacy boundaries.
 
+Use the [five levels of automation](automation-guidelines.md#five-levels-of-automation) to describe the current workflow and choose the lowest level that meets the need.
+
 Shared standards:
 - implementation-neutral by default
 - AI-implementation-neutral by default

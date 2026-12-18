@@ -7,7 +7,7 @@ Reduce repetitive manual work through reliable, maintainable, and verifiable aut
 ## Code First, Not Code Only
 
 - Prefer code-driven automation wherever practical. Use supported APIs, SDKs, command-line tools, documented file formats, or existing scripts instead of manually repeating interface actions.
-- Start with the simplest supported method that achieves the intended result. Reuse established capabilities before writing a new integration or building a dedicated app.
+- Use the simplest supported implementation that reaches the target automation level. Reuse established capabilities before writing a new integration or building a dedicated app.
 - Prefer structured inputs and outputs over screen scraping, copied text, or parsing human-oriented messages. Use stable identifiers instead of display labels when available.
 - Use the graphical interface when it is the only suitable supported path, when the actual interface behavior needs verification, or when the task requires visual or human judgment. Code first does not mean bypassing access controls, relying on undocumented internals, or manipulating data outside its supported contract.
 - When interface automation is necessary, prefer semantic controls and stable accessibility or DOM identifiers over fixed screen coordinates or image matching. Wait for observable state changes instead of relying on fixed delays. Verify the live interface when the actual presentation is what matters.
@@ -16,11 +16,11 @@ Reduce repetitive manual work through reliable, maintainable, and verifiable aut
 ## Choose The Right Scope
 
 - Identify the desired outcome, inputs, constraints, and success criteria before automating the steps. Simplify the underlying process where possible rather than reproducing an inefficient manual workflow.
-- Start with a small representative case. Establish that the normal path works before adding unattended operation, bulk processing, or complex scheduling.
-- Prioritize frequently repeated, time-consuming, or error-prone tasks. Do not add infrastructure whose ongoing maintenance costs more than the work it replaces.
+- Start with a small representative case to verify the workflow on the way to its target level. Establish that the normal path works before adding unattended operation, bulk processing, or complex scheduling.
+- Prioritize frequently repeated, time-consuming, or error-prone tasks. Reuse infrastructure to keep the chosen automation maintainable.
 - Turn a proven repeated workflow into a reusable script or documented entry point. Keep project-specific implementation in its project repository; extract shared infrastructure only when there is demonstrated cross-project need.
 - Leave uncertain or judgment-dependent decisions to the appropriate human. Automatically prepare the context and evidence needed for that decision instead of transferring routine setup work to the reviewer.
-- Increase the degree of automation only when the preceding workflow is reliable and the additional maintenance, risk, and oversight requirements are justified. The highest degree of automation is not necessarily the right target.
+- Where a workflow still requires human review, automate the steps around it at the highest feasible level. Account for the actual runtime, permissions, required checks, and recovery needs.
 
 ## Five Levels Of Automation
 
@@ -34,7 +34,7 @@ Use these levels to describe how a workflow currently runs and to choose a targe
 | 4. On demand | A person starts a run within an authorized scope. The tool completes and verifies routine work, surfacing exceptions for review. | An operator starts the import. The tool validates files, imports eligible records, and reports the results. |
 | 5. Unattended | A schedule or event starts the run within an authorized scope. The tool verifies outcomes, handles recoverable failures safely, and alerts a person when intervention is needed. | New files trigger the import. The tool verifies saved records, prevents duplicates, and alerts the operator about unresolved failures. |
 
-Choose the lowest level that meets the need. Advance when repeated work justifies the change and the next level has adequate verification, recovery, and oversight. Apply the project's approval rules at every level. Before relying on unattended execution, verify the automation can detect missed or failed runs and has a clear path for pausing and recovery.
+Implement the highest feasible level for each workflow stage. A level is feasible when the project has permission and a supported execution path, can verify results and recover from failures, and can preserve required human decisions and approvals. Establish a reliable path incrementally and carry it through to the highest level those conditions allow. Record the constraint when a stage has to stay at a lower level. Before relying on unattended execution, verify that the automation can detect missed or failed runs and has a clear path for pausing and recovery.
 
 ## Reproducible Implementation
 

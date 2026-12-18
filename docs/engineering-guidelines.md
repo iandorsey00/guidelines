@@ -33,13 +33,13 @@ Before starting a new project, take a short discovery pass. Scale the effort to 
 - `RC` = proportional release cycle: documentation, security review, relevant tests, versioning when appropriate, commit, and push
 - `FRC` = full release cycle using every available release gate
 - `CP` = review, commit, and push without an implied release
-- `RRC` = assess the changes, choose `RC` or `FRC`, briefly explain the choice, and perform it
+- `release` or `rrc` = Recommended Release Cycle (`RRC`). Assess the changes, choose `RC` or `FRC`, briefly explain the choice, and perform it.
 - `DSR` = legacy alias for `RRC`
 - `PIH` = please implement handoff: use the supplied handoff to carry out the requested work, verify the result, and report any unresolved items
 - `ELG` = everything looks good: a positive assessment or acknowledgment of the work or proposal under review
 - `DELG?` = does everything look good?: request a proportionate, evidence-based review of the work or proposal under discussion
 
-Use shorthand only when the meaning is already clear to the team or documented in the relevant repo. Prefer `RRC` when the appropriate release depth is not obvious.
+Use `release` to delegate the choice of release depth. Use shorthand when the team knows it or the project documents it.
 
 `PIH` is an implementation request, not just a request to summarize or plan. Follow the handoff's scope and applicable project guidelines. It does not imply a commit, push, or release unless those actions are requested or included in the handoff.
 
@@ -92,7 +92,7 @@ For durable file formats and cross-tool workflows, use the [standards-first guid
 - If asked for `RC`, run a release cycle proportional to the scope and risk of the changes.
 - If asked for `FRC`, run every available release gate.
 - If asked for `CP`, review the intended diff, commit, and push without implying versioning, deployment, or comprehensive release testing.
-- If asked for `RRC` or legacy `DSR`, assess the current changes, choose `RC` or `FRC`, briefly explain the choice, and perform it.
+- If asked to `release`, run `rrc` or `RRC`, or use legacy `DSR`, assess the current changes, choose `RC` or `FRC`, briefly explain the choice, and perform it.
 - Every release cycle should include diff hygiene, review for secrets and unintended files, relevant automated tests, documentation updates where behavior or usage changed, version consistency checks when a version changes, and intentional commit and push.
 - Deployment does not need to use the same mechanism across apps, but it should meet the same shared standard: documented, repeatable, secure, verifiable, and recoverable.
 - Record app-specific release mechanics in the app repo, not here.

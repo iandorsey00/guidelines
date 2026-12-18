@@ -11,7 +11,7 @@ Release work should be proportional to the scope and risk of the change. Proport
 - `RC` = proportional release cycle
 - `FRC` = full release cycle using every available release gate
 - `CP` = review, commit, and push without an implied release
-- `RRC` = recommended release cycle: assess the changes, choose `RC` or `FRC`, briefly explain the choice, and perform it
+- `release` or `rrc` = Recommended Release Cycle (`RRC`). Assess the changes, choose `RC` or `FRC`, briefly explain the choice, and carry it out.
 - `DSR` = legacy alias for `RRC`
 
 ## CP: Commit And Push
@@ -63,7 +63,7 @@ Include:
 
 ## RRC: Recommended Release Cycle
 
-Use `RRC` when the appropriate release depth is not obvious.
+Use `release` as the default release command. Treat `release`, `rrc`, and `RRC` as equivalent instructions to choose and execute the appropriate cycle.
 
 Process:
 - assess the scope, risk, and release impact of the current changes
@@ -71,7 +71,19 @@ Process:
 - briefly state the choice
 - perform the selected release cycle
 
-Treat legacy `DSR` requests as `RRC`.
+Treat legacy `DSR` requests as `RRC`. Apply the project's approval rules to publication or deployment.
+
+### Adopt RRC In A Project
+
+Add the following to the project's root `AGENTS.md`. Put the project-specific release commands and gates in its release runbook, and link to that runbook from the root instructions.
+
+```text
+An instruction to release or run rrc or RRC requests the Recommended Release Cycle.
+Review the changes in scope and choose RC (proportional release) or FRC (full
+release cycle). Briefly explain the choice and execute the selected checklist,
+including its applicable checks, commit, and push. Follow this project's approval
+rules for publication and deployment, and report any blocked gates.
+```
 
 ## Baseline Rule
 

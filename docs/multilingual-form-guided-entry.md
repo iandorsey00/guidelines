@@ -8,7 +8,7 @@ Use this procedure to prepare a translated working form and transfer reviewed an
 2. Determine which actions are permitted. Check access and capture, sharing form material with a translation service, local answer preparation and copying, automated navigation or field entry, and submission separately. Apply the [five levels of automation](automation-guidelines.md#five-levels-of-automation) to the permitted actions. Permission to prepare or enter information covers only that part of the workflow.
 3. Record the highest level you can establish for the form and account, along with the policy links, relevant clauses, review date, and any unresolved questions. A service may permit different levels for different stages. Mark the ceiling **Unknown** when the available terms leave it unclear and seek clarification from the service when needed.
 
-Use this procedure when Level 2 is the highest permitted level or you choose it as a simpler permitted option. For manual-only stages, use direct entry. If the ceiling is unknown, continue only with actions whose permission you can establish, including a separate check before sharing any content with a translation service.
+Use this procedure for stages where Level 2 is the highest feasible level. A higher level needs permission, a supported execution path, and adequate verification, recovery, and oversight. For manual-only stages, use direct entry. If the ceiling is unknown, continue only with actions whose permission you can establish, including a separate check before sharing any content with a translation service.
 
 ## Workflow Overview
 
@@ -21,7 +21,7 @@ Use this procedure when Level 2 is the highest permitted level or you choose it 
 3. **Prefill and share.** Add known answers, flag anything that needs confirmation, and send the working form privately to the respondent.
 4. **Verify and complete.** The respondent confirms or corrects prefilled facts and supplies missing answers. Carry verified answers forward if a new stage requires a follow-up.
 5. **Prepare destination answers.** Retain the original answers. Review needed translations and format each answer for the destination's language and controls.
-6. **Transfer and review.** Choose the simplest permitted method that meets the need. Use Guided Entry for manual transfer, or an authorized import or integration when appropriate. The operator checks what the destination received.
+6. **Transfer and review.** Use the highest feasible automation level. Use an authorized import or integration when available and verifiable. Use Guided Entry when Level 2 is the highest feasible level. Check what the destination received.
 7. **Confirm submission.** The authorized person completes any required certification and checks the receipt or status.
 
 ## 2. Discover The Official Form

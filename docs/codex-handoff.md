@@ -198,7 +198,7 @@ For files or workflows that need to travel across tools, start with [standards-f
 
 For repeatable work, follow the [automation guidelines](automation-guidelines.md): prefer supported APIs, CLIs, and scripts over repetitive interface actions; use the interface when needed, verify actual outcomes, design for idempotency and safe retries, record useful logs and run status, monitor unattended work, and preserve human approval and privacy boundaries.
 
-Use the [five levels of automation](automation-guidelines.md#five-levels-of-automation) to describe the current workflow and choose the lowest level that meets the need.
+Implement the highest feasible level for each workflow stage within its permissions, verification, recovery, and approval requirements. [Five levels of automation](automation-guidelines.md#five-levels-of-automation)
 
 Shared standards:
 - implementation-neutral by default
@@ -211,7 +211,7 @@ Shorthand:
 - `RC` = proportional release cycle: documentation, security review, relevant tests, versioning when appropriate, commit, and push
 - `FRC` = full release cycle using every available release gate
 - `CP` = review, commit, and push without an implied release
-- `RRC` = assess the changes, choose `RC` or `FRC`, briefly explain the choice, and perform it
+- `release` or `rrc` = Recommended Release Cycle (`RRC`). Assess the changes, choose `RC` or `FRC`, briefly explain the choice, and perform it.
 - `DSR` = legacy alias for `RRC`
 - `PIH` = please implement handoff: carry out the supplied handoff, verify the result, and report unresolved items; no implied commit, push, or release
 - `ELG` = everything looks good: positive assessment limited to the reviewed scope; no implied release or authorization

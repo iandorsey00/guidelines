@@ -86,6 +86,7 @@ Icon defaults:
 - use more icons in action-heavy products
 - use fewer icons in data-heavy or map-heavy products
 - for Lucide-style glyph favicons and app icons, default to a `272 px` maximum glyph dimension and `40 px` production stroke on a `512 x 512` artboard unless a product clearly needs an exception
+- use a dominant field and one clear focal mark. Use layered artwork at large sizes and simplify the strokes at `32 × 32` and `16 × 16`. Give sister apps a shared tile and distinct marks. Follow Apple's platform masks and check recognizability in both themes. [Provisional app icon palette](interface-guidelines.md#provisional-app-icon-palette)
 - provide `favicon.ico` in addition to PNG icons, and keep a `512 x 512` PNG for app icons and Apple touch icons
 
 Form-control defaults:

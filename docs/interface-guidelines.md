@@ -98,11 +98,9 @@ For simple monogram-based app icons, use this default production baseline unless
 
 Specifications:
 - artboard: `512 x 512 px`
-- background: black rounded rectangle
-- background fill: `#000000`
+- background: rounded rectangle with a solid field or subtle gradient from the product or family palette
 - corner radius: `112 px`
-- foreground: white monogram, initials, or simple app mark
-- foreground fill: `#FFFFFF`
+- foreground: monogram, initials, or simple app mark in a contrasting color
 - typeface: `Inter ExtraBold` when using a monogram
 - starting type size: `280 pt` when using a monogram
 - tracking: `-30` when using a monogram
@@ -117,9 +115,8 @@ Rules:
 - use a monogram only when it remains unmistakable at small sizes
 - allow modest variation in interior size or stroke width when icon complexity requires it
 - simplify shape before shrinking padding too aggressively
-- keep contrast maximal
-- avoid decorative effects, gradients, shadows, strokes, or textures
-- prefer flat, quiet, high-confidence geometry
+- check foreground and background contrast using the app icon color rules below
+- use quiet, simple geometry and a clear silhouette
 - approve the final icon based on favicon-size recognizability, not only the `512 x 512` master
 - export from the design source as a clean production asset
 
@@ -134,11 +131,9 @@ For simple glyph-based app icons such as locks, maps, tickets, or similar single
 
 Specifications:
 - artboard: `512 x 512 px`
-- background: black rounded rectangle
-- background fill: `#000000`
+- background: rounded rectangle with a solid field or subtle gradient from the product or family palette
 - corner radius: `112 px`
-- foreground: white single glyph
-- foreground color: `#FFFFFF`
+- foreground: single glyph in a contrasting color
 - preferred source icon style: Lucide or a visually compatible equivalent
 - standard maximum glyph dimension: `272 px`
 - standard production stroke width: `40 px`
@@ -149,16 +144,52 @@ Rules:
 - keep the glyph optically centered rather than mathematically rigid
 - treat `272 px` on the longest glyph dimension as the default family baseline, so the greater of width or height should be `272 px`
 - allow slight optical adjustment by eye only if a specific symbol needs correction for balance or small-size legibility
-- prefer one clear symbol over layered detail
+- keep the layers of a mark aligned to one recognizable silhouette
 - round inner corners when that improves consistency with the outer container and does not reduce legibility
 - preserve strong negative space so the symbol still reads at `32 x 32` and `16 x 16`
-- avoid gradients, shadows, textures, or decorative effects
+- use the shared color and platform rules below to keep the mark and its field distinct
 - treat `40 px` as the default shared family baseline for Lucide-style favicon and app-icon strokes unless a product has a clear reason to deviate
 
 Recommended output:
 - source design file in the design tool of choice
 - production asset as `PNG 512 x 512`
 - verify readability at `32 x 32` and `16 x 16` before final export
+
+## App Icon Color
+
+- Give the icon a dominant field and one clear focal mark. Use secondary colors, highlights, or layers to explain parts of that mark or give the artwork depth. A few distinct colors can help related objects read at a glance.
+- If a source palette is vivid, use quieter shades or tints of its hues for app icons. Record the chosen digital colors as sRGB hex values.
+- For a gradient, start with two nearby colors from the same palette and one direction of light. Give related icons the same light direction so they feel like a family.
+- Give sister apps a shared tile, palette, light direction, and layer treatment. Distinguish each app by its primary mark. VeraFlow uses opposing transfer arrows, and VeraData uses a checked record card. Both use the same translucent card treatment.
+- Use brand colors for the app mark. Choose interface accents and status colors for their roles in the interface.
+
+### Layered And Compact Exports
+
+- Use the full artwork at launcher, store, and other display sizes that can show its details. Keep the primary silhouette clear when adding translucent layers, rim highlights, or soft shadows.
+- At `32 × 32 px`, keep the recognizable mark, the shared tile, and its main accents. Simplify shading and internal detail where they crowd the design.
+- At `16 × 16 px`, use a solid field and reduce the mark to its essential strokes. Keep a color accent when it helps recognition. A record card can reduce to an outline and a larger checkmark, while the transfer mark keeps both arrows.
+- Aim for at least `4.5:1` contrast for the primary mark in compact exports. Inspect the actual `16 × 16` and `32 × 32` frames on light and dark surfaces. Confirm that neighboring icons remain distinct in grayscale and that fine lines still have visible separation.
+
+### Provisional App Icon Palette
+
+**Status: Provisional.** These sRGB values describe the current VeraFlow and VeraData icon family. Use them as a starting point and review them in the intended platform appearances before wider adoption.
+
+| Role | sRGB values | Use |
+| --- | --- | --- |
+| Full-size blue tile | `#275892` → `#10284F` | Gradient from the upper left to the lower right |
+| Tile light and rim | `#41CAF7`, `#B6E8FF` | Subtle upper-left light and a translucent edge |
+| Record-card surface and edge | `#A5EAFF` → `#2999F8`, `#9DDCFF` | Translucent card field and outline |
+| Record-card details | `#D1F3FF`, `#07182C` | Light field details and a soft dark shadow |
+| Cyan mark | `#A2F2FF` → `#28D1FF` | Transfer arrow or record fields |
+| Amber mark | `#FFB054` → `#FFE3B7` | Return arrow or verification accent |
+| Compact tile | `#193F70` | Solid shared field for small versions |
+| Compact cyan and amber | `#64DFFF`, `#FFD08F` | Main strokes and high-contrast accents |
+
+### Apple Platform Inspiration
+
+- Follow Apple's emphasis on a simple silhouette, one focal point, and an optically centered mark with room around it. Subtle tonal depth can give the field character while keeping the mark easy to recognize.
+- Keep the same mark and visual weight across delivery sizes and platform appearances. Use the platform's padding, opacity, and masks for each export. Where the platform applies its own mask, give it full-bleed artwork and keep the mark within its safe area.
+- Preview icons alongside others on the Home Screen and in the Dock when applicable. Check the platform's supported light, dark, and tinted appearances. [Apple Human Interface Guidelines for app icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)
 
 ## Color And Accent Usage
 
